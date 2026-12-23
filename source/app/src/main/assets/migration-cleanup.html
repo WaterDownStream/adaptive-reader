@@ -1,0 +1,6 @@
+<!doctype html><html><meta charset="utf-8"><body style="font:18px sans-serif;padding:40px">Finishing your library upgrade…<script>
+// New-origin transactions have committed before this page runs.
+const request=indexedDB.deleteDatabase('adaptive-reader');
+request.onsuccess=function(){localStorage.removeItem('readerProfile');localStorage.removeItem('appSettings');Migration.cleanupDone();};
+request.onerror=request.onblocked=function(){document.body.textContent='Your upgraded library is saved. Close and reopen Adaptive Reader to finish removing the old storage copy.';};
+</script></body></html>

@@ -1,0 +1,31 @@
+.gradle/
+local.properties
+app/build/
+build/
+*.iml
+.idea/
+*.jks
+*.keystore
+*.pem
+*.der
+
+# Private local credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+*.jks
+*.keystore
+*.p12
+*.pfx
+key.properties
+signing.properties
+local.properties
+# Local build state
+node_modules/
+__pycache__/
+.gradle/
+.openai/
+
+# Production publisher configuration
+monetization.properties

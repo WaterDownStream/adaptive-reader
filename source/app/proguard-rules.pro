@@ -1,0 +1,3 @@
+-keep class app.adaptive.reader.MainActivity { *; }
+-keep class app.adaptive.reader.ReaderWebViewClient { *; }
+-keep class app.adaptive.reader.ExportCallback { *; }

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>Adaptive reader-Bionic Reading</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button class="brand" data-go="home" aria-label="Adaptive reader-Bionic Reading home">
+        <img class="brand-logo" src="branding/logo.jpg" alt="">
+        <span><strong>Adaptive reader</strong><small>Bionic Reading</small></span>
+      </button>
+
+    </header>
+
+    <main id="screen" tabindex="-1"></main>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button data-go="home"><span data-icon="home"></span><small>Home</small></button>
+      <button data-go="library"><span data-icon="library"></span><small>Library</small></button>
+      <button data-go="calibration"><span data-icon="tune"></span><small>Tune</small></button>
+      <button data-go="settings"><span data-icon="settings"></span><small>Settings</small></button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <aside class="sheet" id="sheet" aria-modal="true" role="dialog" hidden></aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="printRoot" aria-hidden="true"></div>
+
+  <script src="core.js"></script>
+  <script src="ui.js"></script>
+  <script src="pdf-compat.js"></script>
+  <script src="pdf-bundle.js" onerror="window.AdaptivePdfError='The advanced PDF script could not be loaded.'"></script>
+  <script src="ocr/tesseract.min.js"></script>
+  <script src="ocr-quality.js"></script>
+  <script src="document-engine.js"></script>
+  <script src="support-policy.js"></script>
+  <script src="repository.js"></script>
+  <script src="jobs.js"></script>
+  <script src="backup.js"></script>
+  <script src="native-files.js"></script>
+  <script src="thumbnails.js"></script>
+  <script src="app.js"></script>
+  <script src="reading-mode.js"></script>
+  <script src="library-tools.js"></script>
+  <script src="reader-tools.js"></script>
+  <script src="announcements.js"></script>
+  <script src="monetization.js"></script>
+</body>
+</html>

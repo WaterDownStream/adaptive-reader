@@ -1,0 +1,10 @@
+<!doctype html><html><meta charset="utf-8"><body style="background:#0d0f14;color:#eee;font:18px sans-serif;padding:40px">Preparing your reader…<script>
+// Runs once at the previous file:// origin. Retain the old database for recovery.
+(async function(){
+ try {
+  const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('adaptive-reader',1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+  const read=name=>new Promise((resolve,reject)=>{if(!db.objectStoreNames.contains(name)){resolve([]);return;}const r=db.transaction(name).objectStore(name).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+  const data={documents:await read('documents'),history:await read('history'),readerProfile:localStorage.getItem('readerProfile'),appSettings:localStorage.getItem('appSettings')};
+  Migration.save(JSON.stringify(data));db.close();Migration.done();
+ }catch(e){document.body.textContent='Your existing library could not be migrated. It has been kept intact. Close and reopen the app to retry. '+e.message;}
+})();</script></body></html>

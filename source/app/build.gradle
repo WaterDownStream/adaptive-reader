@@ -1,0 +1,54 @@
+plugins { id 'com.android.application' }
+def monetization = new Properties()
+rootProject.file('monetization.properties').withInputStream { monetization.load(it) }
+def quoted = { value -> '"' + value.replace('\\','\\\\').replace('"','\\"') + '"' }
+android {
+    namespace 'app.adaptive.reader'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.adaptive.reader'
+        minSdk 26
+        targetSdk 36
+        versionCode 520
+        versionName '5.2.0'
+        buildConfigField 'String', 'PRO_PRODUCT_ID', quoted(monetization.getProperty('ADAPTIVE_READER_PRO_PRODUCT_ID'))
+        buildConfigField 'String', 'PRIVACY_POLICY_URL', quoted(monetization.getProperty('PRIVACY_POLICY_URL',''))
+        buildConfigField 'String', 'PUBLISHER_NAME', quoted(monetization.getProperty('PUBLISHER_NAME',''))
+        buildConfigField 'String', 'SUPPORT_EMAIL', quoted(monetization.getProperty('SUPPORT_EMAIL',''))
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        if (System.getenv('AR_KEYSTORE')) {
+            preserved {
+                storeFile file(System.getenv('AR_KEYSTORE'))
+                storePassword System.getenv('AR_STORE_PASSWORD')
+                keyAlias System.getenv('AR_KEY_ALIAS') ?: 'adaptive-reader'
+                keyPassword System.getenv('AR_KEY_PASSWORD') ?: System.getenv('AR_STORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            if (System.getenv('AR_KEYSTORE')) signingConfig signingConfigs.preserved
+            manifestPlaceholders = [admobAppId:'ca-app-pub-3940256099942544~3347511713']
+            buildConfigField 'String', 'REWARDED_AD_UNIT_ID', '"ca-app-pub-3940256099942544/5224354917"'
+            buildConfigField 'String', 'BANNER_AD_UNIT_ID', '"ca-app-pub-3940256099942544/6300978111"'
+            buildConfigField 'String', 'INTERSTITIAL_AD_UNIT_ID', '"ca-app-pub-3940256099942544/1033173712"'
+        }
+        release {
+            if (System.getenv('AR_KEYSTORE')) signingConfig signingConfigs.preserved
+            minifyEnabled false
+            manifestPlaceholders = [admobAppId:monetization.getProperty('ADMOB_APP_ID')]
+            buildConfigField 'String', 'REWARDED_AD_UNIT_ID', quoted(monetization.getProperty('ADMOB_REWARDED_AD_UNIT_ID'))
+            buildConfigField 'String', 'BANNER_AD_UNIT_ID', quoted(monetization.getProperty('ADMOB_BANNER_AD_UNIT_ID'))
+            buildConfigField 'String', 'INTERSTITIAL_AD_UNIT_ID', quoted(monetization.getProperty('ADMOB_INTERSTITIAL_AD_UNIT_ID'))
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'com.google.android.gms:play-services-ads:25.4.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+    implementation 'com.android.billingclient:billing:9.1.0'
+}
