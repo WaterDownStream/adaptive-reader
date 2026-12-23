@@ -1,25 +1,21 @@
 # Adaptive Reader
 
-Offline Android adaptive reading application; latest available v5.2 source.
+Adaptive Reader is an Android app for reading documents offline. It brings PDFs, Word documents, slides, images, Markdown, and plain text into one reader. Readers can change emphasis, type size, and spacing, use a reading ruler, and resume where they left off.
 
-## Technology
+> [!WARNING]
+> The [source ZIP](adaptive-reader-source.zip) is incomplete. It ends inside a PNG file and fails the [published checksum](SHA256SUMS.txt). Use the [code excerpts](CODE_EXAMPLES.md) to review the Java implementation while the full archive is unavailable.
 
-Android / Java, WebView, PDF.js and offline OCR assets.
+## Reading and text recognition
 
-## Source
+- **Scans and photos** · Crop or rotate an image before running English OCR on the device. Review the recognized text before reading it.
+- **Documents** · Search, bookmark passages, navigate pages and slides, and switch to the original preview when layout matters.
+- **Reading settings** · Compare emphasis settings with plain text using short calibration passages. Results stay on the device and can be exported as CSV or JSON.
+- **Library** · Organize favorites, save reading positions, and export text or HTML.
 
-The complete current source snapshot contains **354 files**, including its original folder structure and project documentation.
+The Java shell manages Android file access and printing. A local WebView hosts the reader, with PDF.js for PDFs and Tesseract for text recognition. Core reading works offline. Advertising and purchases are separate online features.
 
-[Download complete source](adaptive-reader-source.zip)
+## Source status
 
-Extract the ZIP, then open the `adaptive-reader/` folder. Its original `README.md` contains the project-specific setup and build instructions.
+The recovered Gradle configuration identifies version **5.2.0** (build 520). Some packaged notes still refer to 5.1. The original inventory listed 354 files. Of these, 282 complete entries passed size and CRC checks before the archive ended at `play-store/graphics/icon-512.png`. The remaining 72 entries are incomplete or missing. The recovered files do not include a Gradle settings file.
 
-## Review
-
-Representative source excerpts are available in [CODE_EXAMPLES.md](CODE_EXAMPLES.md). The excerpts are for review; use the complete source snapshot to build or run the project.
-
-## Scope and validation
-
-The original project documentation, attribution, dependency notices and stated limitations are preserved inside the source snapshot. Existing validation evidence is retained; this repository upload does not imply new runtime or platform validation.
-
-Private signing keys, local credentials and hosting metadata are excluded.
+The original archive and checksum are preserved for comparison. This recovery check did not build the app or test it on a device.
